@@ -1,7 +1,16 @@
+/* Document ink must not inherit the editor's dark-mode foreground. */
+html[data-studio="invoice"] .sheet { color:var(--ink);color-scheme:light; }
 @media screen {
   :focus-visible, input:focus, textarea:focus { outline: none !important; outline-offset: 0; box-shadow: none; }
   button:focus-visible, a:focus-visible, summary:focus-visible, [role="option"]:focus-visible { background-color: var(--blue-soft, var(--ui-blue-soft)); color: var(--blue, var(--ui-blue)); }
   input:focus, textarea:focus { background-color: var(--soft, var(--ui-soft)); }
+  /* Invoice controls use UI tokens; --soft belongs to the white document. */
+  html[data-studio="invoice"] input:focus,
+  html[data-studio="invoice"] textarea:focus { background-color:var(--ui-soft); }
+  html[data-studio="invoice"] input:-webkit-autofill {
+    -webkit-text-fill-color:var(--ui-ink);
+    box-shadow:0 0 0 1000px var(--ui-blue-soft) inset;
+  }
   html[data-theme="dark"][data-studio="invoice"] {
     color-scheme: dark;
     --ui-bg:#0a101c;--ui-surface:#111a2b;--ui-soft:#1a263c;--ui-line:#28364c;
@@ -21,7 +30,6 @@
     color-scheme:light;--surface:#fff;--ink:#101c35;--muted:#56647b;--line:#dfe5ee;--border:#bac6d8;
     --blue:#1644b4;--blue-soft:#edf2ff;--soft:#f4f6fa;--green:#08734f;
   }
-  html[data-theme="dark"][data-studio="invoice"] .sheet { color-scheme:light; }
   html[data-theme="dark"][data-studio="contract"] .type-switch,
   html[data-theme="dark"][data-studio="contract"] .view-switch { background:var(--soft); }
 }
